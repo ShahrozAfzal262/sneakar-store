@@ -19,7 +19,7 @@ const points = [
 
 export default function Intro() {
   return (
-    <section className="intro">
+    <section id="about" className="intro">
       <h2 className="reveal">Sneakers For People Who Walk Their Own Way</h2>
       <p className="reveal" style={{ '--d': '120ms' }}>
         We started SoleCraft because we love sneakers and we were tired of shopping for them the

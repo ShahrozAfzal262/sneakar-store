@@ -29,7 +29,7 @@ export default function FullPage() {
   const scale = w / PAGE_W
 
   return (
-    <section className="fullpage">
+    <section id="website" className="fullpage">
       <div className="fullpage-canvas reveal" {...tilt(2, 6)}>
         <div className="fullpage-frame" ref={ref} style={{ height: w ? pageH * scale : undefined }}>
           {w > 0 && (

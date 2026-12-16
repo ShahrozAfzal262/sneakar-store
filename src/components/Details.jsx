@@ -9,7 +9,7 @@ const highlights = [
 
 export default function Details() {
   return (
-    <section className="intro details">
+    <section id="design" className="intro details">
       <div className="reveal">
         <h3>Design Direction</h3>
         <p>

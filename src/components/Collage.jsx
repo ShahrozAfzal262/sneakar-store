@@ -48,7 +48,7 @@ export default function Collage() {
   const scale = colW / CONTENT_W
 
   return (
-    <section className="collage">
+    <section id="gallery" className="collage">
       <div className="collage-canvas reveal" ref={ref} {...tilt(10, 12)}>
         {w > 0 && (
           <div className="collage-plane" style={{ gap }}>

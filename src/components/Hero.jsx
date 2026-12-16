@@ -18,7 +18,7 @@ export default function Hero() {
   }, [index, total])
 
   return (
-    <section className="hero">
+    <section id="home" className="hero">
       {heroSlides.map((s, i) => (
         <div key={s.image} className={`hero-bg ${i === index ? 'active' : ''}`}>
           <img src={s.image} alt="" aria-hidden="true" />
