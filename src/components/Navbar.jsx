@@ -1,0 +1,52 @@
+import { useEffect, useState } from 'react'
+import { SearchIcon, HeartIcon, CartIcon, UserIcon, MenuIcon, CloseIcon, Logo } from './Icons'
+
+const links = ['Women', 'Men', 'Kids', 'Accessories', 'Collection', 'Brands']
+
+export default function Navbar({ cartCount, wishCount, onCart }) {
+  const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+
+  // Hero ke upar transparent, scroll karne pe white
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  return (
+    <header className={`navbar ${scrolled || open ? 'solid' : ''}`}>
+      <div className="container nav-inner">
+        <a href="#" className="brand">
+          <Logo />
+          <span>SoleCraft</span>
+        </a>
+
+        <nav className={`nav-links ${open ? 'open' : ''}`}>
+          {links.map((link) => (
+            <a key={link} href="#showcase" onClick={() => setOpen(false)}>
+              {link}
+            </a>
+          ))}
+        </nav>
+
+        <div className="nav-icons">
+          <button aria-label="Search" className="hide-sm"><SearchIcon /></button>
+          <button aria-label="Account" className="hide-sm"><UserIcon /></button>
+          <button aria-label="Wishlist" className="badge-wrap">
+            <HeartIcon />
+            {wishCount > 0 && <span className="badge">{wishCount}</span>}
+          </button>
+          <button aria-label="Cart" className="badge-wrap" onClick={onCart}>
+            <CartIcon />
+            {cartCount > 0 && <span className="badge">{cartCount}</span>}
+          </button>
+          <button className="menu-btn" aria-label="Menu" onClick={() => setOpen(!open)}>
+            {open ? <CloseIcon /> : <MenuIcon />}
+          </button>
+        </div>
+      </div>
+    </header>
+  )
+}
