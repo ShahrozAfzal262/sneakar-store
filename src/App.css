@@ -335,16 +335,14 @@
   color: #0d0c22;
 }
 
-/* intro paragraph ke baad bara gap, phir har section ke darmiyan */
-.intro > p { margin-bottom: 70px; }
-.intro > div + div { margin-top: 40px; }
+/* dono paragraphs ke darmiyan thori jagah */
+.intro > p + p { margin-top: 24px; }
 
 @media (max-width: 560px) {
   .intro { padding-top: 70px; }
   .intro h2 { font-size: 22px; margin-bottom: 20px; }
   .intro h3 { font-size: 17px; line-height: 30px; }
   .intro p { font-size: 17px; line-height: 30px; }
-  .intro > p { margin-bottom: 44px; }
 }
 /* Showcase ke baad wala text (Design Direction / Key Highlights) */
 .details { padding-top: 80px; }

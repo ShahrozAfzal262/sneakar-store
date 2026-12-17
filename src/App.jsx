@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import Intro from './components/Intro'
-import Details from './components/Details'
 import useReveal from './useReveal'
 import BannerGrid from './components/BannerGrid'
 import ProductSection from './components/ProductSection'
@@ -111,7 +110,6 @@ export default function App() {
           promo={summerPromo}
           {...shared}
         />
-        <Details />
         <CtaBanner />
       </main>
       <Footer />
