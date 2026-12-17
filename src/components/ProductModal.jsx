@@ -51,7 +51,7 @@ function Viewer3D({ src, alt }) {
 export default function ProductModal({ product, intent, onClose, onAdd, onBuy, liked, onLike }) {
   const [size, setSize] = useState(null)
   const [qty, setQty] = useState(1)
-  const [view, setView] = useState('3d')
+  const [view, setView] = useState('photo') // pehle asli photo, 3D sirf click pe
   const [error, setError] = useState(intent ? 'Please select your size first' : '')
 
   // Esc se band + body scroll lock
@@ -89,13 +89,13 @@ export default function ProductModal({ product, intent, onClose, onAdd, onBuy, l
           )}
 
           <div className="modal-thumbs">
-            <button className={view === '3d' ? 'active' : ''} onClick={() => setView('3d')}>
-              <img src={product.image} alt="" />
-              <span>3D View</span>
-            </button>
             <button className={view === 'photo' ? 'active' : ''} onClick={() => setView('photo')}>
               <img src={product.photo} alt="" />
               <span>Photo</span>
+            </button>
+            <button className={view === '3d' ? 'active' : ''} onClick={() => setView('3d')}>
+              <img src={product.image} alt="" />
+              <span>3D View</span>
             </button>
           </div>
         </div>

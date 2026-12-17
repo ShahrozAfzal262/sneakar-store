@@ -10,32 +10,44 @@ import CtaBanner from './components/CtaBanner'
 import Footer from './components/Footer'
 import ProductModal from './components/ProductModal'
 import CartDrawer from './components/CartDrawer'
+import SearchPanel from './components/SearchPanel'
+import WishlistDrawer from './components/WishlistDrawer'
 import { newDrops, summerCollection, summerPromo } from './data/products'
 import './App.css'
 
-const loadCart = () => {
+const allProducts = [...newDrops, ...summerCollection]
+
+const load = (key) => {
   try {
-    return JSON.parse(localStorage.getItem('cart')) || []
+    return JSON.parse(localStorage.getItem(key)) || []
   } catch {
     return []
   }
 }
 
 export default function App() {
-  const [cart, setCart] = useState(loadCart)
-  const [liked, setLiked] = useState([])
+  const [cart, setCart] = useState(() => load('cart'))
+  const [liked, setLiked] = useState(() => load('liked'))
   const [toast, setToast] = useState('')
   const [modal, setModal] = useState(null) // { product, intent }
   const [drawer, setDrawer] = useState(false)
+  const [search, setSearch] = useState(false)
+  const [wishlist, setWishlist] = useState(false)
   const toastTimer = useRef()
 
   // Scroll pe smooth animation
   useReveal(true)
 
-  // Cart refresh ke baad bhi save rahe
+  // Cart aur wishlist refresh ke baad bhi save rahein
   useEffect(() => {
     localStorage.setItem('cart', JSON.stringify(cart))
   }, [cart])
+  useEffect(() => {
+    localStorage.setItem('liked', JSON.stringify(liked))
+  }, [liked])
+
+  const closeSearch = useCallback(() => setSearch(false), [])
+  const closeWishlist = useCallback(() => setWishlist(false), [])
 
   const showToast = (msg) => {
     setToast(msg)
@@ -89,6 +101,8 @@ export default function App() {
         cartCount={cart.reduce((n, i) => n + i.qty, 0)}
         wishCount={liked.length}
         onCart={() => setDrawer(true)}
+        onSearch={() => setSearch(true)}
+        onWishlist={() => setWishlist(true)}
       />
       <main>
         <Hero />
@@ -134,6 +148,27 @@ export default function App() {
         onQty={changeQty}
         onRemove={removeItem}
         onCheckout={checkout}
+      />
+
+      <SearchPanel
+        open={search}
+        products={allProducts}
+        onClose={closeSearch}
+        onPick={(p) => {
+          setSearch(false)
+          openProduct(p)
+        }}
+      />
+
+      <WishlistDrawer
+        open={wishlist}
+        items={allProducts.filter((p) => liked.includes(p.id))}
+        onClose={closeWishlist}
+        onView={(p) => {
+          setWishlist(false)
+          openProduct(p, 'cart')
+        }}
+        onRemove={toggleLike}
       />
 
       <div className={`toast ${toast ? 'show' : ''}`}>{toast}</div>

@@ -20,7 +20,7 @@ function goTo(e, id) {
   history.replaceState(null, '', `#${id}`)
 }
 
-export default function Navbar({ cartCount, wishCount, onCart }) {
+export default function Navbar({ cartCount, wishCount, onCart, onSearch, onWishlist }) {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
 
@@ -53,9 +53,9 @@ export default function Navbar({ cartCount, wishCount, onCart }) {
         </nav>
 
         <div className="nav-icons">
-          <button aria-label="Search" className="hide-sm"><SearchIcon /></button>
+          <button aria-label="Search" onClick={() => { setOpen(false); onSearch() }}><SearchIcon /></button>
           <button aria-label="Account" className="hide-sm"><UserIcon /></button>
-          <button aria-label="Wishlist" className="badge-wrap">
+          <button aria-label="Wishlist" className="badge-wrap" onClick={() => { setOpen(false); onWishlist() }}>
             <HeartIcon />
             {wishCount > 0 && <span className="badge">{wishCount}</span>}
           </button>
