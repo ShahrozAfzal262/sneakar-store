@@ -19,7 +19,7 @@ export default function Footer() {
   }
 
   return (
-    <footer className="footer">
+    <footer id="contact" className="footer">
       <div className="container footer-grid">
         <div className="footer-about">
           <a href="#" className="brand light">

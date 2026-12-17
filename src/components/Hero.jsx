@@ -32,7 +32,7 @@ export default function Hero() {
             <span key={i} style={{ animationDelay: `${i * 60}ms` }}>{w} </span>
           ))}
         </h1>
-        <a href="#showcase" className="btn btn-hero">Shop Now</a>
+        <a href="#new-drops" className="btn btn-hero">Shop Now</a>
       </div>
 
       <div className="hero-controls">

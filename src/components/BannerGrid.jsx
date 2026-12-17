@@ -3,7 +3,7 @@ import { Logo } from './Icons'
 
 export default function BannerGrid() {
   return (
-    <section className="container banner-grid">
+    <section id="collections" className="container banner-grid">
       {banners.map((b) => (
         <article key={b.title} className={`banner-card ${b.big ? 'banner-big' : ''}`}>
           <img src={b.image} alt={b.title} loading="lazy" style={{ objectPosition: b.pos }} />

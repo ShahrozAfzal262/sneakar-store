@@ -4,10 +4,11 @@ import { SearchIcon, HeartIcon, CartIcon, UserIcon, MenuIcon, CloseIcon, Logo } 
 const links = [
   { label: 'Home', id: 'home' },
   { label: 'About', id: 'about' },
-  { label: 'Showcase', id: 'showcase' },
-  { label: 'Design', id: 'design' },
-  { label: 'Gallery', id: 'gallery' },
-  { label: 'Full Website', id: 'website' },
+  { label: 'Collections', id: 'collections' },
+  { label: 'New Drops', id: 'new-drops' },
+  { label: 'Recommended', id: 'recommended' },
+  { label: 'Summer', id: 'summer' },
+  { label: 'Contact', id: 'contact' },
 ]
 
 function goTo(e, id) {
